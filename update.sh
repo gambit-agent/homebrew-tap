@@ -18,7 +18,6 @@ cat >Formula/gambit-agent.rb <<EOF
 class GambitAgent < Formula
   desc "Fast coding agent for the terminal, written in Blood"
   homepage "https://github.com/gambit-agent/gambit"
-  version "$version"
   license "MIT"
 
   on_macos do

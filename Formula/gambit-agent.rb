@@ -2,7 +2,6 @@
 class GambitAgent < Formula
   desc "Fast coding agent for the terminal, written in Blood"
   homepage "https://github.com/gambit-agent/gambit"
-  version "0.27.0"
   license "MIT"
 
   on_macos do
