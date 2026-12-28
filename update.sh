@@ -13,7 +13,7 @@ sum() {
   echo "$found"
 }
 darwin_arm64=$(sum darwin-arm64) darwin_x64=$(sum darwin-x64) linux_arm64=$(sum linux-arm64) linux_x64=$(sum linux-x64)
-cat > Formula/gambit-agent.rb <<EOF
+cat >Formula/gambit-agent.rb <<EOF
 # Written by update.sh. Change it there.
 class GambitAgent < Formula
   desc "Fast coding agent for the terminal, written in Blood"

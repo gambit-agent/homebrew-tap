@@ -9,7 +9,7 @@ mkdir -p "$(dirname "$tap")"
 rm -rf "$tap"
 git clone --quiet . "$tap"
 cp Formula/*.rb "$tap/Formula/"
-brew style gambit-agent/tap
+brew style gambit-agent/tap/gambit-agent
 brew audit --strict --formula gambit-agent/tap/gambit-agent
 brew install gambit-agent/tap/gambit-agent
 brew test gambit-agent/tap/gambit-agent
