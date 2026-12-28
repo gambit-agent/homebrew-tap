@@ -10,7 +10,8 @@ rm -rf "$tap"
 git clone --quiet . "$tap"
 cp Formula/*.rb "$tap/Formula/"
 brew style gambit-agent/tap/gambit-agent
-brew audit --strict --formula gambit-agent/tap/gambit-agent
+# The full name makes Homebrew trust this formula, so nobody has to run brew trust first.
 brew install gambit-agent/tap/gambit-agent
+brew audit --strict --formula gambit-agent/tap/gambit-agent
 brew test gambit-agent/tap/gambit-agent
 "$(brew --prefix)/bin/gambit" --version
