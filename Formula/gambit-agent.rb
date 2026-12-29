@@ -7,23 +7,23 @@ class GambitAgent < Formula
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.27.1/gambit-darwin-arm64.gz"
-      sha256 "0b0995f2d2a76e1cd61f9e7f903c86cc51c76f6f42e63e6bf519eeba36f20213"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.28.0/gambit-darwin-arm64.gz"
+      sha256 "d18c4c38ac8fed8012f7f380a2577d96cbc37240337f8fa76962e6593f2e56ed"
     end
     on_intel do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.27.1/gambit-darwin-x64.gz"
-      sha256 "2117b98512c59ac4e684311babc6680769bf4e1936d7a776249dfba76dabaa96"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.28.0/gambit-darwin-x64.gz"
+      sha256 "6a4bb0fffe374aaa5d199679bad98968b9d9020cbddd6e38f6d886191a661edd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.27.1/gambit-linux-arm64.gz"
-      sha256 "e88d59fee4568dffc37638db7271d6be94b31adaab84b4316273695980796935"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.28.0/gambit-linux-arm64.gz"
+      sha256 "d44053353d0e309d833f6a6502dc13a363ef0ccd2a616294db480269c1665d9d"
     end
     on_intel do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.27.1/gambit-linux-x64.gz"
-      sha256 "388db74688f456009db7d7c5fe73a86c8633d03ee8d6cc45eb959c92a3532e87"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.28.0/gambit-linux-x64.gz"
+      sha256 "20951ac80235fb08d31fb0b4a6832664abe5e836f979603327bc58b11b9df80d"
     end
   end
 
