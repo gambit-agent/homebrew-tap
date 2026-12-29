@@ -13,20 +13,34 @@ concurrency:
   group: update
 
 jobs:
-  update:
-    runs-on: macos-15
+  # Macs are scarce, so one is only asked for when there is something to install.
+  look:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.write.outputs.version }}
+      changed: ${{ steps.write.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
       - id: write
         run: |
-          echo "version=$(./update.sh)" >> "$GITHUB_OUTPUT"
+          version=$(./update.sh)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           git diff --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
-      - if: steps.write.outputs.changed == 'true'
-        run: ./test.sh
-      - if: steps.write.outputs.changed == 'true'
-        env:
-          VERSION: ${{ steps.write.outputs.version }}
-        run: |
+
+  update:
+    needs: look
+    if: needs.look.outputs.changed == 'true'
+    # A restart takes a Mac of Blacksmith; mac-fallback.yml restarts what got none.
+    runs-on: ${{ github.run_attempt > 1 && github.repository_owner == 'gambit-agent' && 'blacksmith-6vcpu-macos-15' || 'macos-15' }}
+    env:
+      VERSION: ${{ needs.look.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./update.sh "$VERSION"
+      - run: ./test.sh
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "gambit-agent $VERSION"

@@ -12,6 +12,7 @@ cp Formula/*.rb "$tap/Formula/"
 brew style gambit-agent/tap/gambit-agent
 # The full name makes Homebrew trust this formula, so nobody has to run brew trust first.
 brew install gambit-agent/tap/gambit-agent
-brew audit --strict --formula gambit-agent/tap/gambit-agent
+# Newer versions of Homebrew call the version redundant, but older ones need it.
+brew audit --strict --except=version --formula gambit-agent/tap/gambit-agent
 brew test gambit-agent/tap/gambit-agent
 "$(brew --prefix)/bin/gambit" --version

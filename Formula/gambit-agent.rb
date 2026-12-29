@@ -2,6 +2,8 @@
 class GambitAgent < Formula
   desc "Fast coding agent for the terminal, written in Blood"
   homepage "https://github.com/gambit-agent/gambit"
+  # Older versions of Homebrew read "64" out of the address, from arm64.
+  version "0.29.0"
   license "MIT"
 
   on_macos do

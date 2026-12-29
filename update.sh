@@ -18,6 +18,8 @@ cat >Formula/gambit-agent.rb <<EOF
 class GambitAgent < Formula
   desc "Fast coding agent for the terminal, written in Blood"
   homepage "https://github.com/gambit-agent/gambit"
+  # Older versions of Homebrew read "64" out of the address, from arm64.
+  version "$version"
   license "MIT"
 
   on_macos do
