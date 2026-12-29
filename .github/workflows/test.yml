@@ -15,7 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.os }}
+    # A restart takes a Mac of Blacksmith; mac-fallback.yml restarts what got none. Not for forks.
+    runs-on: ${{ github.run_attempt > 1 && matrix.os == 'macos-15' && github.repository_owner == 'gambit-agent' && !github.event.pull_request.head.repo.fork && 'blacksmith-6vcpu-macos-15' || matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - run: ./test.sh
