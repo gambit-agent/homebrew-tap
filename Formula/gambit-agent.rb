@@ -3,29 +3,29 @@ class GambitAgent < Formula
   desc "Fast coding agent for the terminal, written in Blood"
   homepage "https://github.com/gambit-agent/gambit"
   # Older versions of Homebrew read "64" out of the address, from arm64.
-  version "0.30.0"
+  version "0.32.0"
   license "MIT"
 
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.30.0/gambit-darwin-arm64.gz"
-      sha256 "455c6f7cdcb836e313d68db96c4cb27a70f77b0c2ea2bbd3d7b05412c8d272a8"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.32.0/gambit-darwin-arm64.gz"
+      sha256 "dcf9a05fd7c99ada6914830cb51732467bb3abe3c29361845d6437ebc19259dc"
     end
     on_intel do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.30.0/gambit-darwin-x64.gz"
-      sha256 "8e881f33ac82b2c20ae6f54206a47d4f84e912c4aa71461d8e502bb28c4a77db"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.32.0/gambit-darwin-x64.gz"
+      sha256 "de2c62cb2b49b94c2780159b31148d70b17b05e5a226510a474ef7fdcf6255d5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.30.0/gambit-linux-arm64.gz"
-      sha256 "2eb6ae34d54262d879a50fcb37e892819b41afb4bd0b46bba534ea968a39af20"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.32.0/gambit-linux-arm64.gz"
+      sha256 "158704cab695c403fb42bf419a4e932d0e64f8d3e0dc3efc560bb5a308880573"
     end
     on_intel do
-      url "https://github.com/gambit-agent/gambit/releases/download/v0.30.0/gambit-linux-x64.gz"
-      sha256 "8cd2dd0559b7529c813033fd950166575c4717ebd697792585551caa911b81ea"
+      url "https://github.com/gambit-agent/gambit/releases/download/v0.32.0/gambit-linux-x64.gz"
+      sha256 "654a977987d6d440fab084c1df937264eb7e217683465b9414aa6faf3edaa4d6"
     end
   end
 
